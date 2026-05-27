@@ -315,85 +315,252 @@ p {
 }
 
 /* -------------------------------------------------------------
-   1. HERO SECTION
+   1. HERO SECTION (Split Layout Inovador)
 ------------------------------------------------------------- */
 .hero-section {
-    height: 100vh;
-    min-height: 700px;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    position: relative;
+    padding: 8rem 4rem 4rem 6rem;
+    z-index: 1;
+    overflow: hidden;
+    gap: 4rem;
+    background-color: var(--bg-dark);
+}
+
+/* Padrão geométrico de grid tecnológico no fundo */
+.hero-grid-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle at 30% 50%, black 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at 30% 50%, black 20%, transparent 80%);
+    pointer-events: none;
+    z-index: -2;
+}
+
+/* Brilhos ambientais locais */
+.hero-glow-1 {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0, 82, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    top: 10%;
+    left: -10%;
+    z-index: -1;
+    pointer-events: none;
+    filter: blur(40px);
+}
+
+.hero-glow-2 {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 210, 255, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+    bottom: -10%;
+    right: -10%;
+    z-index: -1;
+    pointer-events: none;
+    filter: blur(40px);
+}
+
+.hero-left-column {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
     position: relative;
-    padding: 0 2rem;
-    text-align: center;
-    z-index: 1;
-}
-
-.hero-bg-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: -1;
-}
-
-.hero-bg-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    filter: brightness(0.6) contrast(1.15) saturate(0.9);
-    transform: scale(1.02);
-    transition: transform 10s ease-out;
-}
-
-.hero-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at center, transparent 20%, rgba(7, 22, 44, 0.7) 80%),
-                linear-gradient(to top, var(--bg-dark) 0%, transparent 40%),
-                linear-gradient(to bottom, rgba(7, 22, 44, 0.4) 0%, transparent 30%);
+    z-index: 2;
 }
 
 .hero-content {
-    max-width: 1000px;
-    margin-top: 5rem;
+    max-width: 680px;
+    text-align: left;
+    margin-top: 0; /* Removido margem superior da versão antiga */
 }
 
 .hero-tag {
     font-family: var(--font-editorial);
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     color: var(--blue-cyan);
     letter-spacing: 0.3em;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     text-shadow: 0 0 10px rgba(0, 210, 255, 0.4);
+    display: inline-block;
 }
 
 .hero-title {
-    font-size: clamp(3rem, 7vw, 6rem);
+    font-size: clamp(3.2rem, 5.5vw, 5.5rem);
     line-height: 0.95;
     text-transform: uppercase;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
+    color: var(--text-white);
 }
 
 .hero-subtitle {
-    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-    max-width: 700px;
-    margin: 0 auto 3rem auto;
-    color: #e2ecff;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    max-width: 600px;
+    margin: 0 0 2.5rem 0;
+    color: #cbd5e1;
+    line-height: 1.6;
 }
 
 .hero-actions {
     display: flex;
-    justify-content: center;
-    gap: 1.5rem;
+    justify-content: flex-start;
+    gap: 1.25rem;
 }
+
+/* Coluna da Imagem */
+.hero-right-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    perspective: 1000px;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 4/5;
+    border-radius: 16px;
+    overflow: visible; /* Necessário para os cards flutuarem para fora */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.5s ease;
+}
+
+.hero-image-wrapper:hover {
+    transform: translateY(-5px) rotateY(-3deg);
+}
+
+/* Borda com neon sutil */
+.hero-image-border {
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, var(--blue-cyan), var(--blue-electric), transparent 60%);
+    border-radius: 18px;
+    z-index: -1;
+    opacity: 0.8;
+}
+
+.hero-split-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+    filter: brightness(0.95) contrast(1.05) saturate(1.05);
+    display: block;
+}
+
+.hero-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to top, var(--bg-dark) 0%, transparent 100%);
+    border-radius: 0 0 16px 16px;
+    pointer-events: none;
+}
+
+/* Cards Flutuantes (Glassmorphism) */
+.hero-floating-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    background: rgba(13, 35, 62, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 12px;
+    color: var(--text-white);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    pointer-events: none;
+    transition: transform 0.3s ease;
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.card-emoji {
+    font-size: 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.card-num {
+    font-family: var(--font-editorial);
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--blue-cyan);
+    letter-spacing: 0.02em;
+}
+
+.card-title-small {
+    font-family: var(--font-editorial);
+    font-size: 1.1rem;
+    line-height: 1.1;
+    color: var(--text-white);
+    text-transform: uppercase;
+}
+
+.card-lbl {
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    font-weight: 400;
+}
+
+/* Posições dos Cards */
+.hero-floating-card.card-1 {
+    top: 12%;
+    left: -15%;
+    animation-delay: 0s;
+}
+
+.hero-floating-card.card-2 {
+    bottom: 15%;
+    right: -15%;
+    animation-delay: 1.5s;
+}
+
+.hero-floating-card.card-3 {
+    top: 55%;
+    left: -10%;
+    animation-delay: 3s;
+}
+
+@keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
 
 .scroll-indicator {
     position: absolute;
@@ -1127,6 +1294,46 @@ p {
 ------------------------------------------------------------- */
 
 @media (max-width: 1024px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        padding: 8rem 2rem 6rem 2rem;
+        gap: 4rem;
+        text-align: center;
+    }
+    
+    .hero-content {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hero-actions {
+        justify-content: center;
+    }
+    
+    .hero-totalpass {
+        justify-content: center;
+    }
+    
+    .hero-image-wrapper {
+        max-width: 380px;
+        margin: 0 auto;
+    }
+    
+    .hero-floating-card.card-1 {
+        left: -8%;
+    }
+    
+    .hero-floating-card.card-2 {
+        right: -8%;
+    }
+    
+    .hero-floating-card.card-3 {
+        left: -5%;
+    }
+
     .asymmetric-grid {
         grid-template-columns: 1fr;
         padding: 0 2rem;
@@ -1215,6 +1422,30 @@ p {
         flex-direction: column;
         gap: 1rem;
         padding: 0 1rem;
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .hero-image-wrapper {
+        max-width: 300px;
+    }
+    
+    .hero-floating-card {
+        padding: 0.65rem 0.95rem;
+    }
+    
+    .hero-floating-card.card-1 {
+        left: -5%;
+        top: 10%;
+    }
+    
+    .hero-floating-card.card-2 {
+        right: -5%;
+        bottom: 15%;
+    }
+    
+    .hero-floating-card.card-3 {
+        display: none; /* Esconde o terceiro card em telas menores */
     }
     
     .btn {
